@@ -42,7 +42,8 @@ Réponds UNIQUEMENT avec un JSON valide, sans markdown :
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : '{}'
+  const raw = response.content[0].type === 'text' ? response.content[0].text : '{}'
+  const text = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim()
   return JSON.parse(text) as ArticleScoreResult
 }
 
@@ -90,6 +91,7 @@ Réponds UNIQUEMENT avec un JSON valide, sans markdown :
     messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.content[0].type === 'text' ? response.content[0].text : '{}'
+  const raw = response.content[0].type === 'text' ? response.content[0].text : '{}'
+  const text = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/, '').trim()
   return JSON.parse(text) as NewsletterContent
 }
