@@ -20,7 +20,12 @@ export default function UrlsPage() {
 
   async function fetchSources() {
     const res = await fetch('/api/sources')
-    if (res.ok) setSources(await res.json())
+    if (res.ok) {
+      setSources(await res.json())
+    } else {
+      const data = await res.json().catch(() => ({}))
+      toast.error(`Erreur chargement sources : ${data.error ?? res.status}`)
+    }
     setLoading(false)
   }
 
@@ -34,7 +39,8 @@ export default function UrlsPage() {
       body: JSON.stringify(form),
     })
     if (!res.ok) {
-      toast.error('Erreur lors de l\'ajout de la source')
+      const data = await res.json().catch(() => ({}))
+      toast.error(`Erreur : ${data.error ?? res.status}`)
       return
     }
     toast.success('Source ajoutée avec succès')

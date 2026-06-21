@@ -1,6 +1,6 @@
-import OpenAI from 'openai'
+import Anthropic from '@anthropic-ai/sdk'
 
-const client = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
 export interface ArticleScoreResult {
   relevance_score: number
@@ -36,16 +36,14 @@ Critères :
 Réponds UNIQUEMENT avec un JSON valide, sans markdown :
 {"relevance_score":0,"freshness_score":0,"quality_score":0,"final_score":0,"reasoning":"..."}`
 
-  const response = await client.chat.completions.create({
-    model: 'gpt-4o-mini',
-    messages: [{ role: 'user', content: prompt }],
-    temperature: 0.2,
+  const response = await client.messages.create({
+    model: 'claude-haiku-4-5-20251001',
     max_tokens: 300,
+    messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.choices[0].message.content ?? '{}'
-  const result = JSON.parse(text) as ArticleScoreResult
-  return result
+  const text = response.content[0].type === 'text' ? response.content[0].text : '{}'
+  return JSON.parse(text) as ArticleScoreResult
 }
 
 export interface NewsletterContent {
@@ -86,13 +84,12 @@ Règles :
 Réponds UNIQUEMENT avec un JSON valide, sans markdown :
 {"subject":"...","preheader":"...","html_body":"<html>...</html>","text_body":"..."}`
 
-  const response = await client.chat.completions.create({
-    model: 'gpt-4o-mini',
-    messages: [{ role: 'user', content: prompt }],
-    temperature: 0.7,
+  const response = await client.messages.create({
+    model: 'claude-haiku-4-5-20251001',
     max_tokens: 4000,
+    messages: [{ role: 'user', content: prompt }],
   })
 
-  const text = response.choices[0].message.content ?? '{}'
+  const text = response.content[0].type === 'text' ? response.content[0].text : '{}'
   return JSON.parse(text) as NewsletterContent
 }

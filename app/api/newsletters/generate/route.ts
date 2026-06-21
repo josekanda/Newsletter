@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
-import { generateNewsletter } from '@/lib/openai'
+import { generateNewsletter } from '@/lib/anthropic'
 
 const generateSchema = z.object({
   article_ids: z.array(z.string().uuid()).min(1).max(10),

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { z } from 'zod'
 import { createServiceClient } from '@/lib/supabase/server'
-import { scoreArticle } from '@/lib/openai'
+import { scoreArticle } from '@/lib/anthropic'
 
 const scoreSchema = z.object({
   article_ids: z.array(z.string().uuid()).min(1),
