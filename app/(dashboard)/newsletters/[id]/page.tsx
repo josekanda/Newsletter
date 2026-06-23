@@ -32,6 +32,8 @@ export default function NewsletterDetailPage() {
   // Test email dialog state
   const [testOpen, setTestOpen] = useState(false)
   const [testEmail, setTestEmail] = useState('')
+  const [testSenderEmail, setTestSenderEmail] = useState('')
+  const [testSenderName, setTestSenderName] = useState('AI Newsletter')
   const [sendingTest, setSendingTest] = useState(false)
 
   // Campaign send dialog state
@@ -64,7 +66,12 @@ export default function NewsletterDetailPage() {
       const res = await fetch('/api/newsletters/send-test', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ newsletter_id: newsletter.id, test_email: testEmail }),
+        body: JSON.stringify({
+          newsletter_id: newsletter.id,
+          test_email: testEmail,
+          sender_email: testSenderEmail || undefined,
+          sender_name: testSenderName || undefined,
+        }),
       })
       const data = await res.json()
       if (res.ok) {
@@ -153,17 +160,36 @@ export default function NewsletterDetailPage() {
                 <DialogHeader>
                   <DialogTitle>Envoyer un email de test</DialogTitle>
                 </DialogHeader>
-                <div className="py-2">
-                  <label className="text-sm font-medium mb-1 block">Adresse email</label>
-                  <Input
-                    type="email"
-                    placeholder="test@example.com"
-                    value={testEmail}
-                    onChange={e => setTestEmail(e.target.value)}
-                  />
+                <div className="flex flex-col gap-3 py-2">
+                  <div>
+                    <label className="text-sm font-medium mb-1 block">Email expéditeur (vérifié dans Brevo)</label>
+                    <Input
+                      type="email"
+                      placeholder="newsletter@votre-domaine.com"
+                      value={testSenderEmail}
+                      onChange={e => setTestSenderEmail(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium mb-1 block">Nom expéditeur</label>
+                    <Input
+                      placeholder="AI Newsletter"
+                      value={testSenderName}
+                      onChange={e => setTestSenderName(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-sm font-medium mb-1 block">Envoyer à (destinataire test)</label>
+                    <Input
+                      type="email"
+                      placeholder="test@example.com"
+                      value={testEmail}
+                      onChange={e => setTestEmail(e.target.value)}
+                    />
+                  </div>
                 </div>
                 <DialogFooter>
-                  <Button onClick={handleSendTest} disabled={sendingTest || !testEmail}>
+                  <Button onClick={handleSendTest} disabled={sendingTest || !testEmail || !testSenderEmail}>
                     {sendingTest ? 'Envoi...' : 'Envoyer'}
                   </Button>
                 </DialogFooter>

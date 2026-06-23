@@ -21,11 +21,16 @@ export async function sendTestEmail(params: {
   subject: string
   htmlContent: string
   textContent: string
+  senderEmail?: string
+  senderName?: string
 }) {
+  const senderEmail = params.senderEmail ?? process.env.BREVO_SENDER_EMAIL
+  const senderName = params.senderName ?? process.env.BREVO_SENDER_NAME ?? 'AI Newsletter'
+  if (!senderEmail) throw new Error('Adresse expéditeur requise. Définissez BREVO_SENDER_EMAIL ou renseignez le champ.')
   return brevoFetch('/smtp/email', {
     method: 'POST',
     body: JSON.stringify({
-      sender: { name: 'AI Newsletter', email: params.to },
+      sender: { name: senderName, email: senderEmail },
       to: [{ email: params.to }],
       subject: params.subject,
       htmlContent: params.htmlContent,

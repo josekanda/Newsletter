@@ -105,4 +105,7 @@ export interface DashboardKpis {
   sent_newsletters: number
   total_contacts: number
   recent_errors: number
+  score_distribution?: { name: string; value: number; fill: string }[]
+  articles_by_source?: { name: string; articles: number }[]
+  articles_trend?: { date: string; articles: number }[]
 }

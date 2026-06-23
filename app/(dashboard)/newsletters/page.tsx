@@ -13,7 +13,6 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-  DialogFooter,
 } from '@/components/ui/dialog'
 import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
@@ -94,7 +93,7 @@ export default function NewslettersPage() {
             <DialogTrigger render={<Button size="sm" />}>
               Nouvelle newsletter
             </DialogTrigger>
-            <DialogContent className="sm:max-w-lg">
+            <DialogContent className="sm:max-w-lg overflow-y-auto max-h-[90vh]">
               <DialogHeader>
                 <DialogTitle>Générer une newsletter</DialogTitle>
               </DialogHeader>
@@ -111,7 +110,7 @@ export default function NewslettersPage() {
                   <label className="text-sm font-medium mb-1 block">
                     Articles scorés ({articles.length} disponibles)
                   </label>
-                  <div className="max-h-64 overflow-y-auto border rounded-lg divide-y">
+                  <div className="max-h-52 overflow-y-auto border rounded-lg divide-y">
                     {articles.length === 0 ? (
                       <p className="text-sm text-muted-foreground p-3">
                         Aucun article scoré disponible.
@@ -153,14 +152,14 @@ export default function NewslettersPage() {
                   )}
                 </div>
               </div>
-              <DialogFooter>
+              <div className="flex justify-end pt-2">
                 <Button
                   onClick={handleGenerate}
                   disabled={generating || !title || selectedArticleIds.length < 1}
                 >
-                  {generating ? 'Génération...' : 'Générer avec l\'IA'}
+                  {generating ? 'Génération en cours...' : 'Générer avec l\'IA'}
                 </Button>
-              </DialogFooter>
+              </div>
             </DialogContent>
           </Dialog>
         }
