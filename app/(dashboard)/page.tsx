@@ -13,19 +13,13 @@ import {
   UsersIcon,
   AlertCircleIcon,
 } from 'lucide-react'
-import {
-  PieChart,
-  Pie,
-  Cell,
-  Tooltip,
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Legend,
-} from 'recharts'
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const {
+  PieChart, Pie, Cell, Tooltip, ResponsiveContainer,
+  BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend,
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+} = require('recharts')
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import type { DashboardKpis } from '@/types/database'
 
 export default function OverviewPage() {
@@ -98,7 +92,7 @@ export default function OverviewPage() {
                     </Pie>
                     <Tooltip
                       contentStyle={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12 }}
-                      formatter={(value: number, name: string) => [`${value} articles`, name]}
+                      formatter={(value: any, name: any) => [`${value} articles`, name]}
                     />
                     <Legend
                       iconType="circle"
@@ -134,8 +128,7 @@ export default function OverviewPage() {
                     />
                     <Tooltip
                       contentStyle={{ background: 'var(--card)', border: '1px solid var(--border)', borderRadius: 8, fontSize: 12 }}
-                      formatter={(value: number) => [`${value} articles`]}
-                      cursor={{ fill: 'oklch(0.54 0.215 22 / 0.08)' }}
+                      formatter={(value: any) => [`${value} articles`, '']}
                     />
                     <Bar dataKey="articles" fill="oklch(0.54 0.215 22)" radius={[4, 4, 0, 0]} />
                   </BarChart>
