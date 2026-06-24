@@ -97,7 +97,7 @@ export default function OverviewPage() {
                     <Legend
                       iconType="circle"
                       iconSize={8}
-                      formatter={(value) => <span style={{ fontSize: 11, color: 'var(--muted-foreground)' }}>{value}</span>}
+                      formatter={(value: string) => <span style={{ fontSize: 11, color: 'var(--muted-foreground)' }}>{value}</span>}
                     />
                   </PieChart>
                 </ResponsiveContainer>
